@@ -1,6 +1,7 @@
 <?php
 	require 'connect.php';
 
+	//fetching data to display
 	$sql = "select p.player_name, p.age, c.city_name from exam_players as p join exam_cities as c on p.city_id=c.city_id";
 	$stmt = $pdo->prepare($sql);
 	$stmt->execute();
@@ -8,6 +9,7 @@
 
 	$error = '';
 
+	//form submission handling to add new data
 	if($_SERVER['REQUEST_METHOD']==="POST"){
 		$player_name = trim($_POST['player_name']??'');
 		$age = trim($_POST['age']??'');
@@ -22,15 +24,11 @@
 		}
 
 		if($error === ""){
-			try{
 				$sql = "insert into exam_players(player_name, age, city_id) values (?,?,?)";
 				$stmt = $pdo->prepare($sql);
 				$stmt->execute([$player_name,$age,$city_name]);
 				header("Location: index.php");
 				exit;
-			}catch(PDOException as $p){
-				echo "$p";
-			}
 		}
 	}
 
@@ -45,6 +43,7 @@
 	<link rel="stylesheet" type="text/css" href="style.css">
 </head>
 <body>
+	<h1>Players</h1>
 	<form method="post">
 			<label for="player_name">player_name:</label>
 			<input type="text" name="player_name" id="name"><br>
